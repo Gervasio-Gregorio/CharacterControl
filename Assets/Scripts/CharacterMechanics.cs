@@ -20,8 +20,9 @@ public class CharacterMechanics : MonoBehaviour
 
     private float ammo = 10f;
 
-    private float mouseSensitivity = 1.5f;
+    private float mouseSensitivity = 0.05f;
 
+    private float camPos = 1f;
 
     private void Awake()
     {
@@ -66,7 +67,7 @@ public class CharacterMechanics : MonoBehaviour
 
         moveDirection.Normalize();
 
-        transform.position += moveDirection * moveSpeed * Time.deltaTime; 
+        transform.position += transform.TransformDirection(moveDirection) * moveSpeed * Time.deltaTime; 
     }
 
     private void CameraMovement()
@@ -75,10 +76,16 @@ public class CharacterMechanics : MonoBehaviour
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
+            // doesnt look up in the Y axis
             float mouseX = mouseDelta.x * mouseSensitivity;
             transform.Rotate(Vector3.up * mouseX);
 
             float mouseY = mouseDelta.y * mouseSensitivity;
+            camPos -= mouseY;
+
+            camPos = Mathf.Clamp(camPos, -90f, 90f);
+
+
 
 
         }
