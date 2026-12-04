@@ -11,7 +11,7 @@ public class CharacterMechanics : MonoBehaviour
 
     [Header("Movement")]
 
-    private float moveSpeed = 2f;
+    private float moveSpeed = 5f;
     
     // for when stopping it will slow down the player and not instantly stop
     private float movementDelay = 0f;
@@ -19,6 +19,8 @@ public class CharacterMechanics : MonoBehaviour
     private float fireRate = 2f;
 
     private float ammo = 10f;
+
+    private float mouseSensitivity = 1.5f;
 
 
     private void Awake()
@@ -36,29 +38,49 @@ public class CharacterMechanics : MonoBehaviour
     void Update()
     {
         Movement();
+        CameraMovement();
     }
 
     private void Movement()
     {
+
+        // sets position of player immediately
+        Vector3 moveDirection = Vector3.zero;
+
         if (Keyboard.current.wKey.isPressed)
         {
-            transform.position = new Vector3(0, 0, moveSpeed * Time.deltaTime);
-            Debug.Log(transform.position);
+            moveDirection.z += 1f;
         }
-        else if (Keyboard.current.sKey.isPressed)
+        if (Keyboard.current.sKey.isPressed)
         {
-            transform.position = new Vector3(0, 0, -moveSpeed * Time.deltaTime);
-            Debug.Log(transform.position);
+            moveDirection.z -= 1f;
         }
-        else if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current.aKey.isPressed)
         {
-            transform.position = new Vector3(-moveSpeed * Time.deltaTime, 0, 0);
-            Debug.Log(transform.position);
+            moveDirection.x -= 1f;
         }
-        else if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.dKey.isPressed)
         {
-            transform.position = new Vector3(moveSpeed * Time.deltaTime, 0, 0);
-            Debug.Log(transform.position);
+            moveDirection.x += 1f;
         }
-    }   
+
+        moveDirection.Normalize();
+
+        transform.position += moveDirection * moveSpeed * Time.deltaTime; 
+    }
+
+    private void CameraMovement()
+    {
+        if (Mouse.current != null)
+        {
+            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+
+            float mouseX = mouseDelta.x * mouseSensitivity;
+            transform.Rotate(Vector3.up * mouseX);
+
+            float mouseY = mouseDelta.y * mouseSensitivity;
+
+
+        }
+    }
 }
