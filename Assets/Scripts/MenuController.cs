@@ -15,6 +15,11 @@ public class MenuController : MonoBehaviour
         
     }
 
+    public void MainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+    
     public void Begin()
     {
         SceneManager.LoadScene(1);
