@@ -16,6 +16,12 @@ public class CharacterMechanics : MonoBehaviour
     // for when stopping it will slow down the player and not instantly stop
     private float movementDelay = 0f;
 
+    private float currentVelocity;
+
+    private float stopSpeed = 5f;
+
+    private Vector3 currentSpeed;
+
     private float fireRate = 2f;
 
     private float ammo = 10f;
@@ -65,9 +71,11 @@ public class CharacterMechanics : MonoBehaviour
             moveDirection.x += 1f;
         }
 
-        moveDirection.Normalize();
+        Vector3 targetSpeed = moveDirection.normalized * moveSpeed;
 
-        transform.position += transform.TransformDirection(moveDirection) * moveSpeed * Time.deltaTime; 
+        currentSpeed = Vector3.Lerp(currentSpeed, targetSpeed, stopSpeed * Time.deltaTime);
+
+        transform.position += transform.TransformDirection(currentSpeed) * Time.deltaTime; 
     }
 
     private void CameraMovement()
