@@ -22,10 +22,6 @@ public class CharacterMechanics : MonoBehaviour
 
     private Vector3 currentSpeed;
 
-    private float fireRate = 2f;
-
-    private float ammo = 10f;
-
     private float mouseSensitivity = 0.05f;
 
     private float camPos = 1f;
