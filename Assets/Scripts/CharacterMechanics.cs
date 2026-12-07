@@ -8,6 +8,7 @@ public class CharacterMechanics : MonoBehaviour
     [Header("References")]
     [Tooltip("CharView")]
     public Transform playerCamera;
+    public Camera mainCam;
 
     [Header("Movement")]
 
@@ -25,6 +26,8 @@ public class CharacterMechanics : MonoBehaviour
     private float mouseSensitivity = 0.05f;
 
     private float camPos = 1f;
+
+    public float playerDmg = 1f;
 
     private void Awake()
     {
@@ -88,9 +91,6 @@ public class CharacterMechanics : MonoBehaviour
             camPos -= mouseY;
 
             camPos = Mathf.Clamp(camPos, -90f, 90f);
-
-
-
 
         }
     }
