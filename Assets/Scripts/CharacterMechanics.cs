@@ -15,7 +15,7 @@ public class CharacterMechanics : MonoBehaviour
     private float moveSpeed = 5f;
     
     // for when stopping it will slow down the player and not instantly stop
-    private float movementDelay = 0f;
+    //private float movementDelay = 0f;
 
     private float currentVelocity;
 

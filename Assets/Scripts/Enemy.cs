@@ -12,7 +12,7 @@ public class Enemy : MonoBehaviour
 
     private object enemy;
     private float charDistance = 5f;
-    private float enemySpeed = 2f;
+    //private float enemySpeed = 2f;
     
     private void Awake()
     {
