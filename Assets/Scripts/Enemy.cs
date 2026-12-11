@@ -95,24 +95,8 @@ public class Enemy : MonoBehaviour
                         attackTimer = 0f;
 
                     }
-
-                    timer += Time.deltaTime;
-                    if (timer >= shootingCoolDown)
-                    {
-                        ShootPlayer();
-                        timer = 0f;
-                    }
                 }
             }
         }
-    }
-    void ShootPlayer()
-    {
-        Vector3 direction = (playerBody.position - transform.position).normalized;
-        GameObject bullet = Instantiate(bulletObject, transform.position, Quaternion.identity);
-        Rigidbody rb = bullet.GetComponent<Rigidbody>();
-
-        rb.linearVelocity = direction * shoootingSpeed;
-        Destroy(bullet, 3f);
     }
 }
