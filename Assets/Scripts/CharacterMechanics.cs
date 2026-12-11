@@ -1,10 +1,13 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 
 public class CharacterMechanics : MonoBehaviour
 {
+
     [Header("References")]
     [Tooltip("CharView")]
     public Transform playerCamera;
@@ -29,6 +32,14 @@ public class CharacterMechanics : MonoBehaviour
 
     public float playerDmg = 1f;
 
+    public float playerHp = 100f;
+
+    [Header("UI")]
+
+    public Slider slider;
+
+    public TextMeshProUGUI hpText;
+
     private void Awake()
     {
 
@@ -37,7 +48,7 @@ public class CharacterMechanics : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        SetMaxHP();
     }
 
     // Update is called once per frame
@@ -92,6 +103,25 @@ public class CharacterMechanics : MonoBehaviour
 
             camPos = Mathf.Clamp(camPos, -90f, 90f);
 
+        }
+    }
+    public void SetMaxHP()
+    {
+        slider.maxValue = playerHp;
+        slider.value = playerHp;
+        hpText.text = playerHp.ToString();
+    }
+    public void TakePlrDamage(float dmg)
+    {
+        playerHp -= dmg;
+        playerHp = Mathf.Clamp(playerHp, 0f, slider.maxValue);
+
+        slider.value = playerHp;
+        hpText.text = playerHp.ToString();
+
+        if (playerHp <= 0)
+        {
+            Debug.Log("PLAYER HAS DIED!");
         }
     }
 }

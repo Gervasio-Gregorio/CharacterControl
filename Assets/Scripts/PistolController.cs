@@ -24,7 +24,7 @@ public class PistolController : MonoBehaviour
         {
             if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, range))
             {
-                Enemy enemy = hit.collider.GetComponent<Enemy>();
+                Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
                 if (enemy != null)
                 {
                     enemy.TakeDamage();
