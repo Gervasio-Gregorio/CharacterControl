@@ -1,37 +1,47 @@
-using System;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public class StillEnemy : MonoBehaviour
 {
-    //public GameObject bulletObject;
-    //public Transform player;
-    //public float shootingCoolDown = 0.6f;
-    //public float shoootingSpeed = 40f;
-    //int health = 3;
+    public GameObject bulletObject;
+    public Transform player;
+    public float shootingCoolDown = 0.6f;
+    public float shoootingSpeed = 40f;
+    public int health = 3;
 
-    //private float timer;
+    private float timer;
 
-    //private void Update()
-    //{
-    //    timer += Time.deltaTime;
+    void Start()
+    {
+        if (player == null)
+            player = GameObject.FindWithTag("Player").transform;
+    }
 
-    //    if(timer >= shootingCoolDown)
-    //    {
-    //        ShootPlayer();
-    //        timer = 0f;
-    //    }
-        
+    void Update()
+    {
+        timer += Time.deltaTime;
+        if (timer >= shootingCoolDown)
+        {
+            ShootPlayer();
+            timer = 0f;
+        }
+    }
 
-    //}
+    void ShootPlayer()
+    {
+        Vector3 direction = (player.position - transform.position).normalized;
+        Vector3 spawnPos = transform.position + direction * 1f;
 
-    //void ShootPlayer()
-    //{
-    //    Vector3 direction = (player.position - transform.position).normalized;
-    //    GameObject bullet = Instantiate(bulletObject, transform.position, Quaternion.identity);
-    //    Rigidbody rb = bullet.GetComponent<Rigidbody>();
+        GameObject bullet = Instantiate(bulletObject, spawnPos, Quaternion.LookRotation(direction));
+        Rigidbody rb = bullet.GetComponent<Rigidbody>();
+        rb.useGravity = false;
+        rb.linearVelocity = direction * shoootingSpeed;
 
-    //    rb.linearVelocity = direction * shoootingSpeed;
-    //}
+        Destroy(bullet, 5f);
+    }
+
+    public void TakeDamage(int amount)
+    {
+        health -= amount;
+        if (health <= 0) Destroy(gameObject);
+    }
 }

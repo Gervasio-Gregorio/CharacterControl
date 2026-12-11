@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 
 public class CharacterMechanics : MonoBehaviour
@@ -28,11 +29,13 @@ public class CharacterMechanics : MonoBehaviour
 
     private float mouseSensitivity = 0.05f;
 
-    private float camPos = 1f;
+    private float camPos = 0f;
 
     public float playerDmg = 1f;
 
-    public float playerHp = 100f;
+    public int health = 100;
+    public int maxHealt = 100;
+    
 
     [Header("UI")]
 
@@ -48,7 +51,8 @@ public class CharacterMechanics : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SetMaxHP();
+        //SetMaxHP();
+        health = maxHealt;
     }
 
     // Update is called once per frame
@@ -105,7 +109,11 @@ public class CharacterMechanics : MonoBehaviour
 
         }
     }
-    public void SetMaxHP()
+    public void TakeDamage(int amount)
+    {
+        health -= amount;
+    }
+    /*public void SetMaxHP()
     {
         slider.maxValue = playerHp;
         slider.value = playerHp;
@@ -123,5 +131,5 @@ public class CharacterMechanics : MonoBehaviour
         {
             Debug.Log("PLAYER HAS DIED!");
         }
-    }
+    }*/
 }

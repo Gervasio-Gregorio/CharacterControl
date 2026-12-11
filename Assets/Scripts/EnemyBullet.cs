@@ -2,9 +2,20 @@ using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
 {
-    private Enemy enemy;
+    //private Enemy enemy;
+    public int damage = 1;
+    public int health = 25;
 
-    private void Awake()
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            other.GetComponent<CharacterMechanics>().TakeDamage(damage);
+            Destroy(gameObject);
+        }
+    }
+}
+    /*private void Awake()
     {
         // references Enemy.cs
         enemy = FindAnyObjectByType<Enemy>();
@@ -33,4 +44,4 @@ public class EnemyBullet : MonoBehaviour
 
         Destroy(gameObject);
     }
-}
+}*/
