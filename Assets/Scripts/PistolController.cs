@@ -7,19 +7,17 @@ public class PistolController : MonoBehaviour
     public int damage = 1;
     public float range = 300f;
     public float fireRate = 0.7f;
+    public LayerMask hitMask = -1;
     private float fireTimer;
 
     void Start()
     {
-        if (cam == null) cam = Camera.main;
         fireTimer = fireRate;
     }
 
     void Update()
     {
         fireTimer += Time.deltaTime;
-
-        if (Mouse.current == null) return;
 
         if (Mouse.current.leftButton.isPressed && fireTimer >= fireRate)
         {
@@ -30,20 +28,32 @@ public class PistolController : MonoBehaviour
 
     void Shoot()
     {
-        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        
-        RaycastHit[] hits = Physics.RaycastAll(ray, range, ~0, QueryTriggerInteraction.Collide);
-        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+    Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+    RaycastHit hit;
 
-        foreach (RaycastHit h in hits)
-        {
-            if (h.collider.GetComponentInParent<EnemyBullet>() != null) continue;
-            if (h.collider.GetComponentInParent<PistolController>() != null) continue;
-            if (h.collider.GetComponentInParent<CharacterMechanics>() != null) continue;
+    if (Physics.Raycast(ray, out hit, range, hitMask))
+{
+    StillEnemy stillEnemy = hit.collider.GetComponentInParent<StillEnemy>();
+    if (stillEnemy != null)
+    {
+        stillEnemy.TakeDamage(damage);
+        return;
+    }
 
-            h.collider.SendMessageUpwards("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
-            break;
-        }
+    TankEnemy tankEnemy = hit.collider.GetComponentInParent<TankEnemy>();
+    if (tankEnemy != null)
+    {
+        tankEnemy.TakeDamage(damage);
+        return;
+    }
+
+    FastEnemy fastEnemy = hit.collider.GetComponentInParent<FastEnemy>();
+    if (fastEnemy != null)
+    {
+        fastEnemy.TakeDamage(damage);
+        return;
+    }
+}
     }
 }
     /*public int damage = 1;

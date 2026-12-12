@@ -12,8 +12,7 @@ public class StillEnemy : MonoBehaviour
 
     void Start()
     {
-        if (player == null)
-            player = GameObject.FindWithTag("Player").transform;
+
     }
 
     void Update()

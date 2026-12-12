@@ -269,11 +269,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac02d10b11284644bbee08080137fa12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PistolController
-  cam: {fileID: 0}
-  muzzle: {fileID: 0}
+  cam: {fileID: 12818343}
   damage: 1
   range: 300
   fireRate: 0.2
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &332642756
 GameObject:
   m_ObjectHideFlags: 0
@@ -655,10 +657,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PistolController
   cam: {fileID: 12818343}
-  muzzle: {fileID: 2337659592791369148, guid: ee5736e2c611f64438c2140c8eb1a2c3, type: 3}
   damage: 1
   range: 300
   fireRate: 0.2
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &611416190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,6 +1117,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FastEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 8841091120355026865, guid: 061bdd3a5300c724193c6563f49588b7, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 535268436}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

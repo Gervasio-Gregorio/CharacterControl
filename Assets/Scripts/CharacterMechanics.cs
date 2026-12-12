@@ -72,15 +72,15 @@ public class CharacterMechanics : MonoBehaviour
         {
             moveDirection.z += 1f;
         }
-        if (Keyboard.current.sKey.isPressed)
+        else if (Keyboard.current.sKey.isPressed)
         {
             moveDirection.z -= 1f;
         }
-        if (Keyboard.current.aKey.isPressed)
+        else if (Keyboard.current.aKey.isPressed)
         {
             moveDirection.x -= 1f;
         }
-        if (Keyboard.current.dKey.isPressed)
+        else if (Keyboard.current.dKey.isPressed)
         {
             moveDirection.x += 1f;
         }
