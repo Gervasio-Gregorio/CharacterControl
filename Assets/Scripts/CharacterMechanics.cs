@@ -111,6 +111,10 @@ public class CharacterMechanics : MonoBehaviour
     public void TakeDamage(int amount)
     {
         health -= amount;
+        if(health <= 0)
+        {
+            Debug.Log("Player has died! ");
+        }
     }
     /*public void SetMaxHP()
     {

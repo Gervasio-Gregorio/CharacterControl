@@ -519,8 +519,8 @@ MonoBehaviour:
   stopSpeed: 5
   mouseSensitivity: 0.05
   playerDmg: 1
-  health: 100
-  maxHealt: 100
+  health: 10
+  maxHealt: 10
   slider: {fileID: 332642758}
   hpText: {fileID: 611416192}
 --- !u!136 &535268433

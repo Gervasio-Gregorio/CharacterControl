@@ -13,11 +13,19 @@ public class StillEnemy : MonoBehaviour
 
     void Start()
     {
-        
+         if (player == null)
+        {
+            CharacterMechanics plr = FindAnyObjectByType<CharacterMechanics>();
+            if (plr != null) 
+            {
+                player = plr.transform;
+            }
+        }
     }
 
     void Update()
     {
+        if (player == null) return;
         timer += Time.deltaTime;
         if (timer >= shootingCoolDown)
         {
@@ -37,7 +45,6 @@ public class StillEnemy : MonoBehaviour
         rb.linearVelocity = direction * shoootingSpeed;
 
         Destroy(bullet, timeToLive);
-        
     }
 
     public void TakeDamage(int amount)

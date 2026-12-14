@@ -3,14 +3,24 @@ using UnityEngine;
 public class EnemyBullet : MonoBehaviour
 {
     //private Enemy enemy;
-    public int damage = 1;
-    public int health = 25;
+    [SerializeField] int damage = 1;
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        CharacterMechanics plr = other.GetComponentInParent<CharacterMechanics>();
+        if (plr != null)
         {
-            other.GetComponent<CharacterMechanics>().TakeDamage(damage);
+            plr.TakeDamage(damage);
+            Destroy(gameObject);
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        CharacterMechanics plr = collision.collider.GetComponentInParent<CharacterMechanics>();
+        if (plr != null)
+        {
+            plr.TakeDamage(damage);
             Destroy(gameObject);
         }
     }

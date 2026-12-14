@@ -13,11 +13,20 @@ public class TankEnemy : MonoBehaviour
 
     void Start()
     {
-
+        if (player == null)
+        {
+            CharacterMechanics plr = FindAnyObjectByType<CharacterMechanics>();
+            if (plr != null) 
+            {
+                player = plr.transform;
+            }
+        }
     }
 
     void Update()
     {
+        if (player == null) return;
+        
         Vector3 target = new Vector3(player.position.x, transform.position.y, player.position.z);
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
         transform.LookAt(target);

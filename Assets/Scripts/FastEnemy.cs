@@ -13,11 +13,21 @@ public class FastEnemy : MonoBehaviour
 
     void Start()
     {
+         if (player == null)
+        {
+            CharacterMechanics plr = FindAnyObjectByType<CharacterMechanics>();
+            if (plr != null) 
+            {
+                player = plr.transform;
+            }
+        }
 
     }
 
     void Update()
     {
+        if (player == null) return;
+        
         Vector3 target = new Vector3(player.position.x, transform.position.y, player.position.z);
         if (Vector3.Distance(transform.position, target) > attackRange * 0.8f)
         {
