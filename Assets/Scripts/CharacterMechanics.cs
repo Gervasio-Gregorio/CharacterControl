@@ -23,18 +23,17 @@ public class CharacterMechanics : MonoBehaviour
 
     private float currentVelocity;
 
-    private float stopSpeed = 5f;
+    [SerializeField] float stopSpeed = 5f;
 
     private Vector3 currentSpeed;
 
-    private float mouseSensitivity = 0.05f;
+    [SerializeField] float mouseSensitivity = 0.05f;
 
     private float camPos = 0f;
 
-    public float playerDmg = 1f;
-
-    public int health = 100;
-    public int maxHealt = 100;
+    [SerializeField] float playerDmg = 1f;
+    [SerializeField] int health = 10;
+    [SerializeField] int maxHealt = 10;
     
 
     [Header("UI")]

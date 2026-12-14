@@ -2,17 +2,18 @@ using UnityEngine;
 
 public class StillEnemy : MonoBehaviour
 {
-    public GameObject bulletObject;
-    public Transform player;
-    public float shootingCoolDown = 0.6f;
-    public float shoootingSpeed = 40f;
-    public int health = 3;
+    [SerializeField] GameObject bulletObject;
+    [SerializeField] Transform player;
+    [SerializeField] float shootingCoolDown = 0.6f;
+    [SerializeField] float shoootingSpeed = 40f;
+    [SerializeField] int health = 3;
+    [SerializeField] float timeToLive;
 
     private float timer;
 
     void Start()
     {
-
+        
     }
 
     void Update()
@@ -35,7 +36,8 @@ public class StillEnemy : MonoBehaviour
         rb.useGravity = false;
         rb.linearVelocity = direction * shoootingSpeed;
 
-        Destroy(bullet, 5f);
+        Destroy(bullet, timeToLive);
+        
     }
 
     public void TakeDamage(int amount)

@@ -312,7 +312,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -130.65501, y: -195.47789}
+  m_AnchoredPosition: {x: -710, y: -480}
   m_SizeDelta: {x: 318.9831, y: 42.2519}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &332642758
@@ -516,6 +516,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMechanics
   playerCamera: {fileID: 12818340}
   mainCam: {fileID: 12818343}
+  stopSpeed: 5
+  mouseSensitivity: 0.05
   playerDmg: 1
   health: 100
   maxHealt: 100
@@ -1079,7 +1081,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4189076301373358563, guid: 061bdd3a5300c724193c6563f49588b7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.7
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 4189076301373358563, guid: 061bdd3a5300c724193c6563f49588b7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1570,11 +1572,11 @@ PrefabInstance:
       objectReference: {fileID: 535268436}
     - target: {fileID: 4189076301373358563, guid: c57cb2bd1ef65ad45987017f732955c7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.517901
+      value: -8.54
       objectReference: {fileID: 0}
     - target: {fileID: 4189076301373358563, guid: c57cb2bd1ef65ad45987017f732955c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.7
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 4189076301373358563, guid: c57cb2bd1ef65ad45987017f732955c7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1800,6 +1802,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 535268436}
+    - target: {fileID: 5153970189917119442, guid: ab20e0211cec15e44b9f30cee7904554, type: 3}
+      propertyPath: timeToLive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
