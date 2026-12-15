@@ -9,6 +9,8 @@ using UnityEngine.SceneManagement;
 public class CharacterMechanics : MonoBehaviour
 {
 
+    [SerializeField] private HUDScript hud;
+
     [Header("References")]
     [Tooltip("CharView")]
     public Transform playerCamera;
@@ -17,7 +19,7 @@ public class CharacterMechanics : MonoBehaviour
     [Header("Movement")]
 
     private float moveSpeed = 5f;
-    
+
     // for when stopping it will slow down the player and not instantly stop
     //private float movementDelay = 0f;
 
@@ -34,7 +36,8 @@ public class CharacterMechanics : MonoBehaviour
     [SerializeField] float playerDmg = 1f;
     [SerializeField] int health = 10;
     [SerializeField] int maxHealt = 10;
-    
+    [SerializeField] int ammo = 30;
+
 
     [Header("UI")]
 
@@ -44,17 +47,24 @@ public class CharacterMechanics : MonoBehaviour
 
     private void Awake()
     {
-
+        if (hud == null)
+        {
+            hud = FindAnyObjectByType<HUDScript>();
+        }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //SetMaxHP();
         health = maxHealt;
+        if (hud != null)
+        {
+            hud.UpdateHP(health);
+            hud.UpdateAmmo(ammo);
+        }
     }
 
-    // Update is called once per frame
+
     void Update()
     {
         Movement();
@@ -88,7 +98,7 @@ public class CharacterMechanics : MonoBehaviour
 
         currentSpeed = Vector3.Lerp(currentSpeed, targetSpeed, stopSpeed * Time.deltaTime);
 
-        transform.position += transform.TransformDirection(currentSpeed) * Time.deltaTime; 
+        transform.position += transform.TransformDirection(currentSpeed) * Time.deltaTime;
     }
 
     private void CameraMovement()
@@ -111,9 +121,22 @@ public class CharacterMechanics : MonoBehaviour
     public void TakeDamage(int amount)
     {
         health -= amount;
-        if(health <= 0)
+        if (hud != null)
+        {
+            hud.UpdateHP(health);
+        }
+        if (health <= 0)
         {
             Debug.Log("Player has died! ");
+        }
+    }
+
+    public void UseAmmo(int amount = 1)
+    {
+        ammo = Mathf.Max(0, ammo - amount);
+        if (hud != null)
+        {
+            hud.UpdateAmmo(ammo);
         }
     }
     /*public void SetMaxHP()
