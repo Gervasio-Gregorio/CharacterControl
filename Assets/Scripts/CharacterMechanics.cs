@@ -34,8 +34,8 @@ public class CharacterMechanics : MonoBehaviour
     private float camPos = 0f;
 
     [SerializeField] float playerDmg = 1f;
-    [SerializeField] int health = 10;
-    [SerializeField] int maxHealt = 10;
+    [SerializeField] int health = 100;
+    [SerializeField] int maxHealt = 100;
     [SerializeField] int ammo = 30;
 
 
@@ -44,6 +44,10 @@ public class CharacterMechanics : MonoBehaviour
     public Slider slider;
 
     public TextMeshProUGUI hpText;
+
+    public int CurrentHealth => health;
+    public int MaxHealth => maxHealt;
+    public bool IsFullHealth => health >= maxHealt;
 
     private void Awake()
     {
@@ -121,9 +125,10 @@ public class CharacterMechanics : MonoBehaviour
 
         }
     }
+
     public void TakeDamage(int amount)
     {
-        health -= amount;
+        health = Mathf.Max(0, health - amount);
         if (hud != null)
         {
             hud.UpdateHP(health);
@@ -131,6 +136,15 @@ public class CharacterMechanics : MonoBehaviour
         if (health <= 0)
         {
             Debug.Log("Player has died! ");
+        }
+    }
+
+    public void Heal(int amount)
+    {
+        health = Mathf.Min(maxHealt, health + amount);
+        if (hud != null)
+        {
+            hud.UpdateHP(health);
         }
     }
 
