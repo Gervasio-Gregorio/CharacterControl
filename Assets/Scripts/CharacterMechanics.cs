@@ -55,6 +55,8 @@ public class CharacterMechanics : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         //SetMaxHP();
         health = maxHealt;
         if (hud != null)
@@ -62,6 +64,7 @@ public class CharacterMechanics : MonoBehaviour
             hud.UpdateHP(health);
             hud.UpdateAmmo(ammo);
         }
+
     }
 
 
