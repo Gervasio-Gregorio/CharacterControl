@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6371174650119764189}
   - component: {fileID: 5153970189917119442}
   - component: {fileID: -6730947768887035598}
+  - component: {fileID: -2051680935028669814}
   m_Layer: 0
   m_Name: Still Enemy
   m_TagString: Untagged
@@ -133,6 +134,7 @@ MonoBehaviour:
   shootingCoolDown: 0.6
   shoootingSpeed: 40
   health: 3
+  timeToLive: 0
 --- !u!54 &-6730947768887035598
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -155,8 +157,30 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!95 &-2051680935028669814
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728836488974698486}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
