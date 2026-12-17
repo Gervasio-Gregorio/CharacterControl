@@ -37,6 +37,9 @@ public class CharacterMechanics : MonoBehaviour
     [SerializeField] int maxHealth = 100;
     [SerializeField] int maxAmmo = 20;
     [SerializeField] int ammo = 20;
+
+    [Header("Game Over")]
+    [SerializeField] private int gameOverSceneIndex = 2;
     public int CurrentAmmo => ammo;
     
 
@@ -137,7 +140,6 @@ public class CharacterMechanics : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        if (health <= 0) return;
 
         // for the hud and health bar, it makes sure health doesnt go below 0
         health = Mathf.Max(0, health - amount);
@@ -147,6 +149,12 @@ public class CharacterMechanics : MonoBehaviour
         {
             if (pirateAnimator != null) pirateAnimator.SetBool("IsDead", true);
             Debug.Log("Player has died!");
+
+            // Unlock cursor so the player can click buttons on the Game Over screen
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            SceneManager.LoadScene(gameOverSceneIndex);
         }
         else
         {

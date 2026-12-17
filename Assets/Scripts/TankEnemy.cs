@@ -5,12 +5,12 @@ public class TankEnemy : MonoBehaviour
     [Header("Stats")]
     public Transform player;
     public float speed = 2f;
-    public int health = 5;
+    public int health = 4;
     public int damage = 4;
 
     [Header("Mechanics")]
-    public float detectionRange = 20f; 
-    public float stopDistance = 1.5f; 
+    public float detectionRange = 20f;
+    public float stopDistance = 1.5f;
     public float attackCooldown = 1f;
 
     [Header("Animator")]
@@ -98,6 +98,18 @@ public class TankEnemy : MonoBehaviour
     private void Death()
     {
         isDead = true;
+
+        Debug.Log("Enemy died: " + name);
+
+        EnemySpawner spawner = GetComponentInParent<EnemySpawner>();
+        if (spawner == null)
+        {
+            spawner = FindAnyObjectByType<EnemySpawner>();
+        }
+        if (spawner != null)
+        {
+            spawner.RegisterEnemyDeath(gameObject);
+        }
 
         // ignore collision with player when it dies
         Collider playerCol = player != null ? player.GetComponent<Collider>() : null;

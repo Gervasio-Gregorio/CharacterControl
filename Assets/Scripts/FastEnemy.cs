@@ -107,6 +107,18 @@ public class FastEnemy : MonoBehaviour
     {
         isDead = true;
 
+        Debug.Log("Enemy died: " + name);
+
+        EnemySpawner spawner = GetComponentInParent<EnemySpawner>();
+        if (spawner == null)
+        {
+            spawner = FindAnyObjectByType<EnemySpawner>();
+        }
+        if (spawner != null)
+        {
+            spawner.RegisterEnemyDeath(gameObject);
+        }
+
         // ignore collision with player only so it stays on the floor
         Collider playerCol = player != null ? player.GetComponent<Collider>() : null;
         if (playerCol != null)
