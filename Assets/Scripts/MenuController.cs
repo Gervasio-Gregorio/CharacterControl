@@ -26,11 +26,6 @@ public class MenuController : MonoBehaviour
 
     }
 
-    public void Option()
-    {
-        SceneManager.LoadScene(2);
-    }
-
     public void Quit()
     {
         Application.Quit();
