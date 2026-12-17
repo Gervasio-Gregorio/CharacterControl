@@ -2,56 +2,31 @@ using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
 {
-    //private Enemy enemy;
-    [SerializeField] int damage = 1;
-
-    void OnTriggerEnter(Collider other)
-    {
-        CharacterMechanics plr = other.GetComponentInParent<CharacterMechanics>();
-        if (plr != null)
-        {
-            plr.TakeDamage(damage);
-            Destroy(gameObject);
-        }
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        CharacterMechanics plr = collision.collider.GetComponentInParent<CharacterMechanics>();
-        if (plr != null)
-        {
-            plr.TakeDamage(damage);
-            Destroy(gameObject);
-        }
-    }
-}
-    /*private void Awake()
-    {
-        // references Enemy.cs
-        enemy = FindAnyObjectByType<Enemy>();
-    }
+    [SerializeField] private int damage = 5;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<Enemy>() != null)
+        DamagePlayer(other);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        DamagePlayer(collision.collider);
+    }
+
+    private void DamagePlayer(Collider hitCollider)
+    {
+        if (hitCollider == null) return;
+
+        CharacterMechanics plr = hitCollider.GetComponentInParent<CharacterMechanics>();
+        if (plr != null)
         {
-            Debug.Log("NULL");
+            plr.TakeDamage(damage);
+            Destroy(gameObject);
             return;
         }
 
-        CharacterMechanics player = other.GetComponentInParent<CharacterMechanics>();
-        if (player == null && enemy == null)
-        {
-            Debug.Log("PLAYER AND ENEMY NOT FOUND");
-            return;
-        }
-        if (player != null && enemy != null)
-        {
-            Debug.Log("PLAYER AND ENEMY FOUND");
-            player.TakePlrDamage(enemy.enemyDmg + 10);
-            Debug.Log("PLAYER TOOK 12 DAMAGE!");
-        }
 
         Destroy(gameObject);
     }
-}*/
+}
